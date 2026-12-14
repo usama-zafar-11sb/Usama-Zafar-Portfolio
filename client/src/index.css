@@ -1,0 +1,531 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==========================================================================
+   Design tokens
+   Every value is an HSL triplet so Tailwind can compose it with opacity
+   modifiers (e.g. `bg-primary/10`). Light is the base, `.dark` overrides.
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --background: 240 20% 99%;
+  --foreground: 240 25% 8%;
+  --surface: 0 0% 100%;
+  --surface-raised: 240 20% 97%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 25% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 25% 8%;
+
+  /* Brand */
+  --primary: 248 82% 60%;
+  --primary-foreground: 0 0% 100%;
+  --accent: 190 92% 42%;
+  --accent-foreground: 0 0% 100%;
+
+  /* Neutrals */
+  --secondary: 240 16% 95%;
+  --secondary-foreground: 240 20% 20%;
+  --muted: 240 16% 95%;
+  --muted-foreground: 240 8% 42%;
+
+  /* Status */
+  --success: 152 62% 38%;
+  --success-foreground: 0 0% 100%;
+  --warning: 36 92% 46%;
+  --warning-foreground: 40 90% 8%;
+  --info: 214 88% 48%;
+  --info-foreground: 0 0% 100%;
+  --destructive: 0 74% 51%;
+  --destructive-foreground: 0 0% 100%;
+
+  /* Lines & focus */
+  --border: 240 14% 90%;
+  --input: 240 14% 88%;
+  --ring: 248 82% 60%;
+
+  /* Sidebar (consumed by ui/sidebar.tsx) */
+  --sidebar-background: 240 20% 99%;
+  --sidebar-foreground: 240 25% 8%;
+  --sidebar-primary: 248 82% 60%;
+  --sidebar-primary-foreground: 0 0% 100%;
+  --sidebar-accent: 240 16% 95%;
+  --sidebar-accent-foreground: 240 20% 20%;
+  --sidebar-border: 240 14% 90%;
+  --sidebar-ring: 248 82% 60%;
+
+  /* Glass — tuned per theme so frosted panels read correctly in both */
+  --glass-bg: 0 0% 100%;
+  --glass-bg-opacity: 0.62;
+  --glass-border: 240 20% 20%;
+  --glass-border-opacity: 0.1;
+  --glass-highlight: 0 0% 100%;
+
+  /* Elevation. Light mode uses a cool, diffuse shadow; dark mode goes deeper. */
+  --shadow-color: 240 40% 30%;
+  --shadow-sm:
+    0 1px 2px -1px hsl(var(--shadow-color) / 0.1),
+    0 1px 3px 0 hsl(var(--shadow-color) / 0.08);
+  --shadow-md:
+    0 4px 12px -2px hsl(var(--shadow-color) / 0.1),
+    0 2px 6px -2px hsl(var(--shadow-color) / 0.06);
+  --shadow-lg:
+    0 12px 32px -8px hsl(var(--shadow-color) / 0.16),
+    0 6px 14px -6px hsl(var(--shadow-color) / 0.1);
+  --shadow-xl:
+    0 28px 64px -16px hsl(var(--shadow-color) / 0.22),
+    0 12px 28px -12px hsl(var(--shadow-color) / 0.14);
+
+  /* Type */
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-display:
+    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Shape & motion */
+  --radius: 0.875rem;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dark {
+  --background: 240 30% 4%;
+  --foreground: 240 20% 97%;
+  --surface: 240 24% 7%;
+  --surface-raised: 240 22% 10%;
+  --card: 240 24% 7%;
+  --card-foreground: 240 20% 97%;
+  --popover: 240 26% 6%;
+  --popover-foreground: 240 20% 97%;
+
+  --primary: 250 90% 68%;
+  --primary-foreground: 250 60% 8%;
+  --accent: 186 95% 56%;
+  --accent-foreground: 190 70% 8%;
+
+  --secondary: 240 20% 13%;
+  --secondary-foreground: 240 20% 92%;
+  --muted: 240 20% 13%;
+  --muted-foreground: 240 12% 65%;
+
+  --success: 152 62% 48%;
+  --success-foreground: 152 70% 6%;
+  --warning: 38 94% 58%;
+  --warning-foreground: 40 90% 8%;
+  --info: 213 94% 68%;
+  --info-foreground: 214 90% 8%;
+  --destructive: 0 72% 60%;
+  --destructive-foreground: 0 0% 100%;
+
+  --border: 240 18% 17%;
+  --input: 240 18% 19%;
+  --ring: 250 90% 68%;
+
+  --sidebar-background: 240 26% 6%;
+  --sidebar-foreground: 240 20% 97%;
+  --sidebar-primary: 250 90% 68%;
+  --sidebar-primary-foreground: 250 60% 8%;
+  --sidebar-accent: 240 20% 13%;
+  --sidebar-accent-foreground: 240 20% 92%;
+  --sidebar-border: 240 18% 17%;
+  --sidebar-ring: 250 90% 68%;
+
+  --glass-bg: 240 26% 9%;
+  --glass-bg-opacity: 0.55;
+  --glass-border: 0 0% 100%;
+  --glass-border-opacity: 0.08;
+  --glass-highlight: 0 0% 100%;
+
+  --shadow-color: 240 60% 2%;
+  --shadow-sm:
+    0 1px 2px -1px hsl(var(--shadow-color) / 0.5),
+    0 1px 3px 0 hsl(var(--shadow-color) / 0.4);
+  --shadow-md:
+    0 4px 12px -2px hsl(var(--shadow-color) / 0.55),
+    0 2px 6px -2px hsl(var(--shadow-color) / 0.4);
+  --shadow-lg:
+    0 12px 32px -8px hsl(var(--shadow-color) / 0.65),
+    0 6px 14px -6px hsl(var(--shadow-color) / 0.5);
+  --shadow-xl:
+    0 28px 64px -16px hsl(var(--shadow-color) / 0.75),
+    0 12px 28px -12px hsl(var(--shadow-color) / 0.6);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Offset anchor scrolling so the floating nav never covers a heading. */
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    overflow-x: hidden;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* A single, consistent focus ring for every interactive element. */
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: calc(var(--radius) - 0.375rem);
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.28);
+    color: hsl(var(--foreground));
+  }
+
+  /* Scrollbar styled to match the surface, not the OS. */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+    background-clip: content-box;
+  }
+
+  img {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  /* ---- Text treatments ------------------------------------------------ */
+
+  .gradient-text {
+    background-image: linear-gradient(
+      110deg,
+      hsl(var(--primary)),
+      hsl(var(--accent)) 55%,
+      hsl(var(--primary))
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    /* Keeps descenders (g, y, p) from being clipped by background-clip. */
+    padding-bottom: 0.08em;
+  }
+
+  /* ---- Surfaces ------------------------------------------------------- */
+
+  .glass-panel {
+    background: hsl(var(--glass-bg) / var(--glass-bg-opacity));
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* The workhorse card: frosted surface + a hairline top highlight that
+     catches the light like a physical bevel. */
+  .surface-card {
+    position: relative;
+    background: hsl(var(--glass-bg) / var(--glass-bg-opacity));
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border: 1px solid hsl(var(--glass-border) / var(--glass-border-opacity));
+    border-radius: 1.5rem;
+    box-shadow: var(--shadow-md);
+    transition:
+      transform 0.5s var(--ease-out-quint),
+      box-shadow 0.5s var(--ease-out-quint),
+      border-color 0.5s var(--ease-out-quint);
+  }
+
+  .surface-card::after {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    border-radius: inherit;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--glass-highlight) / 0.35) 30%,
+      hsl(var(--glass-highlight) / 0.35) 70%,
+      transparent
+    );
+    opacity: 0.6;
+    pointer-events: none;
+  }
+
+  .card-hover {
+    transition:
+      transform 0.5s var(--ease-out-quint),
+      box-shadow 0.5s var(--ease-out-quint),
+      border-color 0.5s var(--ease-out-quint);
+  }
+
+  .card-hover:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: hsl(var(--primary) / 0.35);
+  }
+
+  /* Pointer-tracked spotlight. `--mx`/`--my` are written by SpotlightCard. */
+  .spotlight::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      hsl(var(--primary) / 0.14),
+      transparent 70%
+    );
+    opacity: 0;
+    transition: opacity 0.45s ease;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .spotlight:hover::before,
+  .spotlight:focus-within::before {
+    opacity: 1;
+  }
+
+  /* ---- Decorative background layers ----------------------------------- */
+
+  .aurora {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .aurora::before,
+  .aurora::after {
+    content: "";
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(110px);
+    opacity: 0.5;
+    will-change: transform;
+  }
+
+  .aurora::before {
+    width: 45rem;
+    height: 45rem;
+    top: -18rem;
+    left: -10rem;
+    background: hsl(var(--primary) / 0.32);
+    animation: aurora-drift 24s var(--ease-out-quint) infinite alternate;
+  }
+
+  .aurora::after {
+    width: 38rem;
+    height: 38rem;
+    bottom: -16rem;
+    right: -8rem;
+    background: hsl(var(--accent) / 0.22);
+    animation: aurora-drift 30s var(--ease-out-quint) infinite alternate-reverse;
+  }
+
+  /* Subtle film grain — kills banding in the large gradient washes. */
+  .grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.035;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  .grid-backdrop {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      linear-gradient(hsl(var(--foreground) / 0.045) 1px, transparent 1px),
+      linear-gradient(
+        90deg,
+        hsl(var(--foreground) / 0.045) 1px,
+        transparent 1px
+      );
+    background-size: 64px 64px;
+    /* Fade the grid out toward the edges so it never reads as a hard box. */
+    -webkit-mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 30%,
+      transparent 75%
+    );
+    mask-image: radial-gradient(
+      ellipse 70% 60% at 50% 0%,
+      #000 30%,
+      transparent 75%
+    );
+  }
+
+  /* ---- Bits ------------------------------------------------------------ */
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[0.14em];
+    color: hsl(var(--primary));
+    background: hsl(var(--primary) / 0.08);
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  .hairline {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(var(--border)) 20%,
+      hsl(var(--border)) 80%,
+      transparent
+    );
+  }
+
+  .skill-icon {
+    transition: transform 0.5s var(--ease-spring);
+  }
+
+  .skill-card:hover .skill-icon {
+    transform: scale(1.12) translateY(-4px);
+  }
+}
+
+@layer utilities {
+  /* Section rhythm — one knob for vertical spacing across the whole page. */
+  .section-y {
+    @apply py-20 sm:py-24 lg:py-32;
+  }
+
+  .section-x {
+    @apply px-5 sm:px-6 lg:px-8;
+  }
+
+  .container-page {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+/* ==========================================================================
+   Keyframes
+   ========================================================================== */
+
+@keyframes aurora-drift {
+  from {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  to {
+    transform: translate3d(8%, 6%, 0) scale(1.18);
+  }
+}
+
+@keyframes blink-caret {
+  from,
+  to {
+    opacity: 0;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  80%,
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 200% center;
+  }
+}
+
+/* ==========================================================================
+   Reduced motion — respect the OS setting everywhere, including Framer
+   Motion's inline transforms, without removing any content.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .card-hover:hover {
+    transform: none;
+  }
+}
